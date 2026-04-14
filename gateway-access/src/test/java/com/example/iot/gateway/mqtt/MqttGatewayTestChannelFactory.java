@@ -1,5 +1,6 @@
 package com.example.iot.gateway.mqtt;
 
+import com.example.iot.common.device.DeviceStatus;
 import com.example.iot.common.event.GatewayEventPublisher;
 import com.example.iot.common.message.UnifiedMessage;
 import com.example.iot.common.session.DeviceSession;
@@ -22,7 +23,7 @@ final class MqttGatewayTestChannelFactory {
     static EmbeddedChannel authenticatedChannel() {
         var authService = new DefaultDeviceAuthService(Map.of(
             "PK-1:dev-1",
-            new DeviceRecord("PK-1", "dev-1", "secret-1", true)
+            new DeviceRecord("PK-1", "dev-1", "secret-1", true, DeviceStatus.CREATED)
         ));
         var sessionService = new GatewaySessionService(
             new InMemorySessionRepository(),
