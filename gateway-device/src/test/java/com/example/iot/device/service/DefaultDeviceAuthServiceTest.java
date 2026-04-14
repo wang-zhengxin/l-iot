@@ -1,6 +1,7 @@
 package com.example.iot.device.service;
 
 import com.example.iot.common.auth.DeviceCredentials;
+import com.example.iot.common.device.DeviceStatus;
 import com.example.iot.device.domain.DeviceRecord;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +15,7 @@ class DefaultDeviceAuthServiceTest {
     void authenticatesEnabledDeviceWithMatchingSecret() {
         DefaultDeviceAuthService service = new DefaultDeviceAuthService(Map.of(
             "PK-1:dev-1",
-            new DeviceRecord("PK-1", "dev-1", "secret-1", true)
+            new DeviceRecord("PK-1", "dev-1", "secret-1", true, DeviceStatus.CREATED)
         ));
 
         DeviceAuthResult result = service.authenticate(
@@ -28,7 +29,7 @@ class DefaultDeviceAuthServiceTest {
     void rejectsDisabledDevice() {
         DefaultDeviceAuthService service = new DefaultDeviceAuthService(Map.of(
             "PK-1:dev-2",
-            new DeviceRecord("PK-1", "dev-2", "secret-2", false)
+            new DeviceRecord("PK-1", "dev-2", "secret-2", false, DeviceStatus.DISABLED)
         ));
 
         DeviceAuthResult result = service.authenticate(
