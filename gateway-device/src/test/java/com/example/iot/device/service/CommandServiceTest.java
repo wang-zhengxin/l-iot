@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommandServiceTest {
@@ -21,5 +22,13 @@ class CommandServiceTest {
 
         assertTrue(result.dispatched());
         assertEquals("SENT", result.record().status().name());
+    }
+
+    @Test
+    void historyReturnsCommandsForDevice() {
+        CommandService service = new CommandService(new ArrayList<>());
+        service.create(new CommandRequest("PK-1", "dev-1", "reboot", Map.of()));
+
+        assertEquals(1, service.history("dev-1").size());
     }
 }

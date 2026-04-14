@@ -25,4 +25,11 @@ public final class DeviceRegistryService {
         devices.put(productKey + ":" + deviceId, device);
         return device;
     }
+
+    public DeviceRecord disable(String productKey, String deviceId) {
+        DeviceRecord existing = devices.get(productKey + ":" + deviceId);
+        DeviceRecord updated = new DeviceRecord(existing.productKey(), existing.deviceId(), existing.deviceSecret(), false, DeviceStatus.DISABLED);
+        devices.put(productKey + ":" + deviceId, updated);
+        return updated;
+    }
 }
