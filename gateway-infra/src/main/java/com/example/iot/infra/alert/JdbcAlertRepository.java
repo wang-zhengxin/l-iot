@@ -15,4 +15,8 @@ public final class JdbcAlertRepository {
     public List<AlertRecord> findByDeviceId(String deviceId) {
         return alerts.stream().filter(alert -> alert.deviceId().equals(deviceId)).toList();
     }
+
+    public List<AlertRecord> findAll() {
+        return List.copyOf(alerts);
+    }
 }

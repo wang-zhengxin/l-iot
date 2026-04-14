@@ -15,4 +15,8 @@ public final class JdbcTraceRepository {
     public List<TraceRecord> findByDeviceId(String deviceId) {
         return traces.stream().filter(trace -> trace.deviceId().equals(deviceId)).toList();
     }
+
+    public List<TraceRecord> findAll() {
+        return List.copyOf(traces);
+    }
 }

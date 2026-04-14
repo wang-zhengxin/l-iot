@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class JdbcTraceRepositoryTest {
     @Test
-    void savesAndFindsTraceByDeviceId() {
+    void listsAllTraceRecords() {
         JdbcTraceRepository repository = JdbcTraceRepositoryTestSupport.repository();
         repository.save(new TraceRecord("trace-1", "msg-1", "PK-1", "dev-1", TraceEventType.STATUS, "ONLINE", Map.of(), Instant.now()));
 
-        assertEquals(1, repository.findByDeviceId("dev-1").size());
+        assertEquals(1, repository.findAll().size());
     }
 }
