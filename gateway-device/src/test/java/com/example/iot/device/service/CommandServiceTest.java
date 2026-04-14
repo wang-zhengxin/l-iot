@@ -25,6 +25,20 @@ class CommandServiceTest {
     }
 
     @Test
+    void dispatchMarksCommandAsFailedWithOfflineReasonWhenRouterRejectsIt() {
+        CommandService service = new CommandService(new ArrayList<>());
+
+        CommandDispatchResult result = service.dispatch(
+            new CommandRequest("PK-1", "dev-1", "reboot", Map.of()),
+            command -> false
+        );
+
+        assertFalse(result.dispatched());
+        assertEquals("FAILED", result.record().status().name());
+        assertEquals("DEVICE_OFFLINE", result.record().failureReason());
+    }
+
+    @Test
     void historyReturnsCommandsForDevice() {
         CommandService service = new CommandService(new ArrayList<>());
         service.create(new CommandRequest("PK-1", "dev-1", "reboot", Map.of()));

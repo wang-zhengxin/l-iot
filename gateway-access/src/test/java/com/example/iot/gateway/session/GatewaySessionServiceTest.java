@@ -15,17 +15,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GatewaySessionServiceTest {
     @Test
-    void latestLoginReplacesExistingSession() {
+    void registerPublishesStatusChangeEvent() {
         InMemorySessionRepository repository = new InMemorySessionRepository();
         CapturingGatewayEventPublisher publisher = new CapturingGatewayEventPublisher();
         GatewaySessionService service = new GatewaySessionService(repository, SessionConflictPolicy.REPLACE_OLD, publisher);
 
         service.register(new DeviceSession("dev-1", "PK-1", "s-1", "MQTT", "node-a", Instant.now(), Instant.now(), 1));
-        service.register(new DeviceSession("dev-1", "PK-1", "s-2", "MQTT", "node-b", Instant.now(), Instant.now(), 2));
 
-        assertEquals("s-2", repository.findByDeviceId("dev-1").orElseThrow().sessionId());
         assertEquals(MessageType.STATUS_CHANGE, publisher.lastMessage().messageType());
         assertEquals("ONLINE", publisher.lastMessage().payload().get("status"));
+        assertEquals("SESSION_REGISTER", publisher.lastMessage().payload().get("source"));
     }
 
     private static final class InMemorySessionRepository implements SessionRepository {

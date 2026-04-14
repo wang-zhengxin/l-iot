@@ -38,7 +38,7 @@ public final class GatewaySessionService {
                 .protocolType(session.protocolType())
                 .messageType(MessageType.STATUS_CHANGE)
                 .timestamp(Instant.now())
-                .payload(Map.of("status", "ONLINE"))
+                .payload(Map.of("status", "ONLINE", "source", "SESSION_REGISTER"))
                 .direction("INTERNAL")
                 .sessionId(session.sessionId())
                 .build()
