@@ -1,14 +1,23 @@
 package com.example.iot.gateway.session;
 
+import com.example.iot.common.event.GatewayEventPublisher;
+import com.example.iot.common.message.MessageType;
+import com.example.iot.common.message.UnifiedMessage;
 import com.example.iot.common.session.DeviceSession;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.UUID;
 
 public final class GatewaySessionService {
     private final SessionRepository repository;
     private final SessionConflictPolicy conflictPolicy;
+    private final GatewayEventPublisher eventPublisher;
 
-    public GatewaySessionService(SessionRepository repository, SessionConflictPolicy conflictPolicy) {
+    public GatewaySessionService(SessionRepository repository, SessionConflictPolicy conflictPolicy, GatewayEventPublisher eventPublisher) {
         this.repository = repository;
         this.conflictPolicy = conflictPolicy;
+        this.eventPublisher = eventPublisher;
     }
 
     public DeviceSession register(DeviceSession session) {
@@ -20,6 +29,20 @@ public final class GatewaySessionService {
             }
         });
         repository.save(session);
+        eventPublisher.publishUpstream(
+            UnifiedMessage.builder()
+                .messageId(UUID.randomUUID().toString())
+                .traceId(UUID.randomUUID().toString())
+                .productKey(session.productKey())
+                .deviceId(session.deviceId())
+                .protocolType(session.protocolType())
+                .messageType(MessageType.STATUS_CHANGE)
+                .timestamp(Instant.now())
+                .payload(Map.of("status", "ONLINE"))
+                .direction("INTERNAL")
+                .sessionId(session.sessionId())
+                .build()
+        );
         return session;
     }
 }

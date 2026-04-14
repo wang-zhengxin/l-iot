@@ -24,7 +24,11 @@ final class MqttGatewayTestChannelFactory {
             "PK-1:dev-1",
             new DeviceRecord("PK-1", "dev-1", "secret-1", true)
         ));
-        var sessionService = new GatewaySessionService(new InMemorySessionRepository(), SessionConflictPolicy.REPLACE_OLD);
+        var sessionService = new GatewaySessionService(
+            new InMemorySessionRepository(),
+            SessionConflictPolicy.REPLACE_OLD,
+            message -> { }
+        );
         return new EmbeddedChannel(new MqttConnectHandler(authService, sessionService, "node-a"));
     }
 
