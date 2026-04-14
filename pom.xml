@@ -12,7 +12,7 @@
         <module>gateway-common</module>
         <module>gateway-device</module>
         <module>gateway-access</module>
-        <module>gateway-infra</module>
+        <module>gateway-rule</module>
     </modules>
 
     <properties>
