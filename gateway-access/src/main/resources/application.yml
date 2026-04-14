@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: gateway-access
+  data:
+    redis:
+      timeout: 2s
+  kafka:
+    producer:
+      acks: all
+server:
+  port: 8080
+gateway:
+  node-id: gateway-node-1
+  mqtt:
+    tcp-port: 1883
+    websocket-port: 8083
