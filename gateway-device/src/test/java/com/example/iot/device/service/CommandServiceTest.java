@@ -1,21 +1,25 @@
 package com.example.iot.device.service;
 
 import com.example.iot.common.command.CommandRequest;
-import com.example.iot.common.command.CommandStatus;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CommandServiceTest {
     @Test
-    void createsPendingCommandBeforeDispatch() {
-        CommandService service = new CommandService(new java.util.ArrayList<>());
+    void dispatchMarksCommandAsSentWhenRouterAcceptsIt() {
+        CommandService service = new CommandService(new ArrayList<>());
 
-        var command = service.create(new CommandRequest("PK-1", "dev-1", "reboot", Map.of()));
+        CommandDispatchResult result = service.dispatch(
+            new CommandRequest("PK-1", "dev-1", "reboot", Map.of()),
+            command -> true
+        );
 
-        assertEquals(CommandStatus.PENDING, command.status());
-        assertEquals(1, service.history("dev-1").size());
+        assertTrue(result.dispatched());
+        assertEquals("SENT", result.record().status().name());
     }
 }

@@ -7,6 +7,7 @@ import com.example.iot.common.command.CommandStatus;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public final class CommandService {
     private final List<CommandRecord> commandStore;
@@ -31,6 +32,27 @@ public final class CommandService {
         );
         commandStore.add(record);
         return record;
+    }
+
+    public CommandDispatchResult dispatch(CommandRequest request, Predicate<CommandRecord> dispatcher) {
+        CommandRecord pending = create(request);
+        boolean dispatched = dispatcher.test(pending);
+        CommandRecord updated = new CommandRecord(
+            pending.commandId(),
+            pending.traceId(),
+            pending.productKey(),
+            pending.deviceId(),
+            pending.commandName(),
+            pending.payload(),
+            dispatched ? CommandStatus.SENT : CommandStatus.FAILED,
+            pending.createdAt(),
+            dispatched ? Instant.now() : null,
+            null,
+            dispatched ? null : "DEVICE_OFFLINE"
+        );
+        commandStore.remove(pending);
+        commandStore.add(updated);
+        return new CommandDispatchResult(updated, dispatched);
     }
 
     public List<CommandRecord> history(String deviceId) {
