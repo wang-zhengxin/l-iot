@@ -21,3 +21,9 @@ gateway:
   mqtt:
     tcp-port: 1883
     websocket-port: 8083
+  websocket:
+    port: 8083
+  tcp-private:
+    port: 1884
+  udp:
+    port: 9999
