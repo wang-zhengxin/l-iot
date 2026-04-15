@@ -15,6 +15,7 @@
         <module>gateway-infra</module>
         <module>gateway-rule</module>
         <module>gateway-admin</module>
+        <module>gateway-analytics</module>
     </modules>
 
     <properties>
