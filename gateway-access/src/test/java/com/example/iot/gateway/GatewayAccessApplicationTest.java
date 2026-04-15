@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GatewayAccessApplicationTest {
     @Test
-    void protocolPortsAreExposedInConfiguration() {
+    void localDefaultsExposeAllCoreEndpoints() {
         try (ConfigurableApplicationContext context = SpringApplication.run(GatewayAccessApplication.class, "--spring.main.web-application-type=none")) {
-            assertEquals(8083, context.getEnvironment().getProperty("gateway.websocket.port", Integer.class));
-            assertEquals(1884, context.getEnvironment().getProperty("gateway.tcp-private.port", Integer.class));
+            assertEquals("jdbc:h2:mem:iot;MODE=MySQL;DB_CLOSE_DELAY=-1", context.getEnvironment().getProperty("spring.datasource.url"));
+            assertEquals("localhost:9092", context.getEnvironment().getProperty("spring.kafka.bootstrap-servers"));
             assertEquals(9999, context.getEnvironment().getProperty("gateway.udp.port", Integer.class));
         }
     }
