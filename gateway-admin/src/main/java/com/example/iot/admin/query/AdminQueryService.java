@@ -1,10 +1,12 @@
 package com.example.iot.admin.query;
 
 import com.example.iot.common.query.AlertSummaryView;
+import com.example.iot.common.query.AnalyticsSummaryView;
 import com.example.iot.common.query.CommandSummaryView;
 import com.example.iot.common.query.DeviceSummaryView;
 import com.example.iot.common.query.TraceSummaryView;
 import com.example.iot.infra.alert.JdbcAlertRepository;
+import com.example.iot.infra.analytics.ClickHouseStatsRepository;
 import com.example.iot.infra.command.JdbcCommandRepository;
 import com.example.iot.infra.device.JdbcDeviceRepository;
 import com.example.iot.infra.trace.JdbcTraceRepository;
@@ -18,21 +20,20 @@ public final class AdminQueryService {
     private final JdbcCommandRepository commandRepository;
     private final JdbcAlertRepository alertRepository;
     private final JdbcTraceRepository traceRepository;
-
-    public AdminQueryService(JdbcDeviceRepository deviceRepository) {
-        this(deviceRepository, new JdbcCommandRepository(), new JdbcAlertRepository(), new JdbcTraceRepository());
-    }
+    private final ClickHouseStatsRepository statsRepository;
 
     public AdminQueryService(
         JdbcDeviceRepository deviceRepository,
         JdbcCommandRepository commandRepository,
         JdbcAlertRepository alertRepository,
-        JdbcTraceRepository traceRepository
+        JdbcTraceRepository traceRepository,
+        ClickHouseStatsRepository statsRepository
     ) {
         this.deviceRepository = deviceRepository;
         this.commandRepository = commandRepository;
         this.alertRepository = alertRepository;
         this.traceRepository = traceRepository;
+        this.statsRepository = statsRepository;
     }
 
     public List<DeviceSummaryView> devices() {
@@ -57,5 +58,12 @@ public final class AdminQueryService {
         return traceRepository.findAll().stream()
             .map(trace -> new TraceSummaryView(trace.traceId(), trace.deviceId(), trace.eventType().name(), trace.eventCode()))
             .toList();
+    }
+
+    public AnalyticsSummaryView summary() {
+        return new AnalyticsSummaryView(
+            new com.example.iot.common.analytics.OnlineStatsView(statsRepository.onlineCount(), statsRepository.totalDevices()),
+            new com.example.iot.common.analytics.AlertStatsView(statsRepository.openAlerts(), statsRepository.totalAlerts())
+        );
     }
 }

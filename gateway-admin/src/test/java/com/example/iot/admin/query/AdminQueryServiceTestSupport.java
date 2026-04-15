@@ -7,6 +7,7 @@ import com.example.iot.common.trace.TraceEventType;
 import com.example.iot.common.trace.TraceRecord;
 import com.example.iot.device.domain.DeviceRecord;
 import com.example.iot.infra.alert.JdbcAlertRepository;
+import com.example.iot.infra.analytics.ClickHouseStatsRepository;
 import com.example.iot.infra.command.JdbcCommandRepository;
 import com.example.iot.infra.device.JdbcDeviceRepository;
 import com.example.iot.infra.trace.JdbcTraceRepository;
@@ -52,6 +53,6 @@ final class AdminQueryServiceTestSupport {
         JdbcTraceRepository traceRepository = new JdbcTraceRepository(JDBC_TEMPLATE);
         traceRepository.save(new TraceRecord("trace-1", "msg-1", "PK-1", "dev-1", TraceEventType.STATUS, "ONLINE", Map.of(), Instant.now()));
 
-        return new AdminQueryService(deviceRepository, commandRepository, alertRepository, traceRepository);
+        return new AdminQueryService(deviceRepository, commandRepository, alertRepository, traceRepository, new ClickHouseStatsRepository());
     }
 }

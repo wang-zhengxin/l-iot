@@ -2,6 +2,7 @@ package com.example.iot.admin.api;
 
 import com.example.iot.admin.query.AdminQueryService;
 import com.example.iot.common.query.AlertSummaryView;
+import com.example.iot.common.query.AnalyticsSummaryView;
 import com.example.iot.common.query.CommandSummaryView;
 import com.example.iot.common.query.DeviceSummaryView;
 import com.example.iot.common.query.TraceSummaryView;
@@ -38,5 +39,10 @@ public class DeviceQueryController {
     @GetMapping("/traces")
     public List<TraceSummaryView> traces() {
         return adminQueryService.traces();
+    }
+
+    @GetMapping("/summary")
+    public AnalyticsSummaryView summary() {
+        return adminQueryService.summary();
     }
 }
