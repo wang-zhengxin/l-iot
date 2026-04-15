@@ -5,6 +5,6 @@ final class JdbcDeviceRepositoryTestSupport {
     }
 
     static JdbcDeviceRepository repository() {
-        return new JdbcDeviceRepository();
+        return JdbcRepositoryIntegrationSupport.deviceRepository();
     }
 }
