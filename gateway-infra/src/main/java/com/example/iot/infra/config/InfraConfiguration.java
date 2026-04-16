@@ -4,6 +4,7 @@ import com.example.iot.common.command.CommandRecord;
 import com.example.iot.common.event.GatewayEventPublisher;
 import com.example.iot.common.message.UnifiedMessage;
 import com.example.iot.infra.alert.JdbcAlertRepository;
+import com.example.iot.infra.analytics.ClickHouseStatsRepository;
 import com.example.iot.infra.command.JdbcCommandRepository;
 import com.example.iot.infra.command.KafkaCommandEventPublisher;
 import com.example.iot.infra.device.JdbcDeviceRepository;
@@ -64,6 +65,11 @@ public class InfraConfiguration {
     @Bean
     JdbcRuleRepository jdbcRuleRepository(JdbcTemplate jdbcTemplate) {
         return new JdbcRuleRepository(jdbcTemplate);
+    }
+
+    @Bean
+    ClickHouseStatsRepository clickHouseStatsRepository() {
+        return new ClickHouseStatsRepository();
     }
 
     @Bean
