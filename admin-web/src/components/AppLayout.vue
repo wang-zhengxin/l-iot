@@ -9,7 +9,12 @@
       </el-menu>
     </el-aside>
     <el-main>
+      <summary-cards />
       <router-view />
     </el-main>
   </el-container>
 </template>
+
+<script setup lang="ts">
+import SummaryCards from './SummaryCards.vue'
+</script>
