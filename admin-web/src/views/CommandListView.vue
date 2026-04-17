@@ -1,7 +1,8 @@
 <template>
   <div>
     <h2>Commands</h2>
-    <el-table :data="rows">
+    <el-alert v-if="error" :title="error" type="error" show-icon />
+    <el-table v-loading="loading" :data="rows">
       <el-table-column prop="commandId" label="Command ID" />
       <el-table-column prop="commandName" label="Command" />
       <el-table-column prop="status" label="Status" />
@@ -15,8 +16,16 @@ import { listCommands } from '../api/admin'
 import type { CommandSummaryView } from '../types/admin'
 
 const rows = ref<CommandSummaryView[]>([])
+const loading = ref(true)
+const error = ref('')
 
 onMounted(async () => {
-  rows.value = await listCommands()
+  try {
+    rows.value = await listCommands()
+  } catch (e) {
+    error.value = 'Failed to load commands'
+  } finally {
+    loading.value = false
+  }
 })
 </script>
