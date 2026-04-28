@@ -18,9 +18,16 @@ server:
   port: 8080
 gateway:
   node-id: gateway-node-1
+  command:
+    dispatch:
+      enabled: false
+  session:
+    ttl-seconds: 300
   mqtt:
     tcp-port: 1883
     websocket-port: 8083
+    runtime:
+      auto-start: false
   websocket:
     port: 8083
   tcp-private:

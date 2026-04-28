@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/lewis/.claude/plugins/cache/claude-plugins-official/superpowers/5.0.7/skills/brainstorming/scripts/start-server.sh:*)",
+      "WebFetch(domain:gitee.com)",
+      "Bash(git:*)",
+      "Bash(mvn -pl gateway-common -Dtest=BuildSmokeTest test)",
+      "Bash(jenv versions:*)",
+      "Bash(jenv version:*)",
+      "Bash(docker compose *)",
+      "Bash(curl *)",
+      "Bash(docker exec l-iot-mysql-1 *)",
+      "Bash(mvn *)",
+      "Bash(java -version)",
+      "Bash(npm *)",
+      "Bash(python3 *)",
+      "Bash(/Applications/Google Chrome.app/Contents/MacOS/Google Chrome *)",
+      "Bash(docker run *)",
+      "Bash(docker exec l-iot-kafka-1 *)",
+      "Bash(docker events *)",
+      "Bash(docker exec l-iot-gateway-access-1 *)",
+      "Bash(jar tf *)"
+    ]
+  }
+}

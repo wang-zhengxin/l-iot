@@ -8,6 +8,7 @@ import com.example.iot.common.query.DeviceSummaryView;
 import com.example.iot.common.query.TraceSummaryView;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -22,8 +23,8 @@ public class DeviceQueryController {
     }
 
     @GetMapping("/devices")
-    public List<DeviceSummaryView> devices() {
-        return adminQueryService.devices();
+    public List<DeviceSummaryView> devices(@RequestParam(name = "status", required = false) String status) {
+        return adminQueryService.devices(status);
     }
 
     @GetMapping("/commands")

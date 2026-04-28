@@ -6,6 +6,7 @@ import com.example.iot.common.message.UnifiedMessage;
 import com.example.iot.common.session.DeviceSession;
 import com.example.iot.device.domain.DeviceRecord;
 import com.example.iot.device.service.DefaultDeviceAuthService;
+import com.example.iot.gateway.command.DeviceChannelRegistry;
 import com.example.iot.gateway.session.GatewaySessionService;
 import com.example.iot.gateway.session.SessionConflictPolicy;
 import com.example.iot.gateway.session.SessionRepository;
@@ -30,11 +31,19 @@ final class MqttGatewayTestChannelFactory {
             SessionConflictPolicy.REPLACE_OLD,
             message -> { }
         );
-        return new EmbeddedChannel(new MqttConnectHandler(authService, sessionService, "node-a"));
+        return new EmbeddedChannel(new MqttConnectHandler(authService, sessionService, new DeviceChannelRegistry(), "node-a"));
     }
 
     static EmbeddedChannel publishChannel(GatewayEventPublisher publisher) {
         EmbeddedChannel channel = new EmbeddedChannel(new MqttPublishHandler(new MqttTopicTranslator(), publisher));
+        channel.attr(GatewayChannelAttributes.SESSION).set(
+            new DeviceSession("dev-1", "PK-1", "session-1", "MQTT", "node-a", Instant.now(), Instant.now(), 1)
+        );
+        return channel;
+    }
+
+    static EmbeddedChannel subscribeChannel() {
+        EmbeddedChannel channel = new EmbeddedChannel(new MqttSubscribeHandler());
         channel.attr(GatewayChannelAttributes.SESSION).set(
             new DeviceSession("dev-1", "PK-1", "session-1", "MQTT", "node-a", Instant.now(), Instant.now(), 1)
         );

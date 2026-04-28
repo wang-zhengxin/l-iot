@@ -1,3 +1,10 @@
+export interface CommandRequest {
+  productKey: string
+  deviceId: string
+  commandName: string
+  payload: Record<string, unknown>
+}
+
 export interface DeviceSummaryView {
   productKey: string
   deviceId: string

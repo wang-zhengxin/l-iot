@@ -1,0 +1,13 @@
+{
+  "name": "probe-simulator",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "mqtt": "5.13.3"
+  }
+}

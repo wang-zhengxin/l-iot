@@ -12,6 +12,8 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GatewaySessionServiceTest {
     @Test
@@ -20,11 +22,44 @@ class GatewaySessionServiceTest {
         CapturingGatewayEventPublisher publisher = new CapturingGatewayEventPublisher();
         GatewaySessionService service = new GatewaySessionService(repository, SessionConflictPolicy.REPLACE_OLD, publisher);
 
-        service.register(new DeviceSession("dev-1", "PK-1", "s-1", "MQTT", "node-a", Instant.now(), Instant.now(), 1));
+        service.register(session("s-1"));
 
         assertEquals(MessageType.STATUS_CHANGE, publisher.lastMessage().messageType());
         assertEquals("ONLINE", publisher.lastMessage().payload().get("status"));
         assertEquals("SESSION_REGISTER", publisher.lastMessage().payload().get("source"));
+    }
+
+    @Test
+    void unregisterRemovesMatchingSessionAndPublishesOfflineEvent() {
+        InMemorySessionRepository repository = new InMemorySessionRepository();
+        CapturingGatewayEventPublisher publisher = new CapturingGatewayEventPublisher();
+        GatewaySessionService service = new GatewaySessionService(repository, SessionConflictPolicy.REPLACE_OLD, publisher);
+        DeviceSession session = session("s-1");
+        repository.save(session);
+
+        service.unregister(session);
+
+        assertTrue(repository.findByDeviceId("dev-1").isEmpty());
+        assertEquals(MessageType.STATUS_CHANGE, publisher.lastMessage().messageType());
+        assertEquals("OFFLINE", publisher.lastMessage().payload().get("status"));
+        assertEquals("SESSION_UNREGISTER", publisher.lastMessage().payload().get("source"));
+    }
+
+    @Test
+    void unregisterIgnoresStaleSessionWhenNewerSessionExists() {
+        InMemorySessionRepository repository = new InMemorySessionRepository();
+        CapturingGatewayEventPublisher publisher = new CapturingGatewayEventPublisher();
+        GatewaySessionService service = new GatewaySessionService(repository, SessionConflictPolicy.REPLACE_OLD, publisher);
+        repository.save(session("s-2"));
+
+        service.unregister(session("s-1"));
+
+        assertEquals("s-2", repository.findByDeviceId("dev-1").orElseThrow().sessionId());
+        assertNull(publisher.lastMessage());
+    }
+
+    private static DeviceSession session(String sessionId) {
+        return new DeviceSession("dev-1", "PK-1", sessionId, "MQTT", "node-a", Instant.now(), Instant.now(), 1);
     }
 
     private static final class InMemorySessionRepository implements SessionRepository {

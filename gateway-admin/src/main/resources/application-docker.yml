@@ -2,11 +2,26 @@ spring:
   datasource:
     host: mysql
     url: jdbc:mysql://mysql:3306/iot_gateway
+    driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: root
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
   kafka:
     bootstrap-servers: kafka:9092
   data:
     redis:
       host: redis
       port: 6379
+
+demo:
+  probe:
+    seed:
+      enabled: true
+
+gateway:
+  events:
+    projection:
+      enabled: true

@@ -12,6 +12,7 @@ import com.example.iot.infra.device.JdbcProductRepository;
 import com.example.iot.infra.event.KafkaGatewayEventPublisher;
 import com.example.iot.infra.rule.JdbcRuleRepository;
 import com.example.iot.infra.trace.JdbcTraceRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -23,12 +24,19 @@ import javax.sql.DataSource;
 @Configuration
 public class InfraConfiguration {
     @Bean
-    DataSource dataSource() {
+    DataSource dataSource(
+        @Value("${spring.datasource.url}") String url,
+        @Value("${spring.datasource.username}") String username,
+        @Value("${spring.datasource.password:}") String password,
+        @Value("${spring.datasource.driver-class-name:}") String driverClassName
+    ) {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
-        dataSource.setDriverClassName("org.h2.Driver");
-        dataSource.setUrl("jdbc:h2:mem:iot;MODE=MySQL;DB_CLOSE_DELAY=-1");
-        dataSource.setUsername("sa");
-        dataSource.setPassword("");
+        if (!driverClassName.isBlank()) {
+            dataSource.setDriverClassName(driverClassName);
+        }
+        dataSource.setUrl(url);
+        dataSource.setUsername(username);
+        dataSource.setPassword(password);
         return dataSource;
     }
 
@@ -82,3 +90,4 @@ public class InfraConfiguration {
         return new KafkaCommandEventPublisher(kafkaTemplate, "command.events");
     }
 }
+

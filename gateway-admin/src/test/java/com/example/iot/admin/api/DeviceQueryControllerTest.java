@@ -23,7 +23,7 @@ class DeviceQueryControllerTest {
 
     @Test
     void devicesEndpointReturnsOk() throws Exception {
-        given(adminQueryService.devices()).willReturn(List.of());
+        given(adminQueryService.devices(null)).willReturn(List.of());
 
         mockMvc.perform(get("/api/admin/devices"))
             .andExpect(status().isOk());

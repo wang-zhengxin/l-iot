@@ -1,0 +1,7 @@
+.git
+.claude
+.omc
+**/node_modules
+**/dist
+**/target
+.DS_Store

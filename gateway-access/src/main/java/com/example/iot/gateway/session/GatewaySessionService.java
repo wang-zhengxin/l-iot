@@ -29,6 +29,20 @@ public final class GatewaySessionService {
             }
         });
         repository.save(session);
+        publishStatus(session, "ONLINE", "SESSION_REGISTER");
+        return session;
+    }
+
+    public void unregister(DeviceSession session) {
+        repository.findByDeviceId(session.deviceId())
+            .filter(current -> current.sessionId().equals(session.sessionId()))
+            .ifPresent(current -> {
+                repository.deleteByDeviceId(current.deviceId());
+                publishStatus(current, "OFFLINE", "SESSION_UNREGISTER");
+            });
+    }
+
+    private void publishStatus(DeviceSession session, String status, String source) {
         eventPublisher.publishUpstream(
             UnifiedMessage.builder()
                 .messageId(UUID.randomUUID().toString())
@@ -38,11 +52,10 @@ public final class GatewaySessionService {
                 .protocolType(session.protocolType())
                 .messageType(MessageType.STATUS_CHANGE)
                 .timestamp(Instant.now())
-                .payload(Map.of("status", "ONLINE", "source", "SESSION_REGISTER"))
+                .payload(Map.of("status", status, "source", source))
                 .direction("INTERNAL")
                 .sessionId(session.sessionId())
                 .build()
         );
-        return session;
     }
 }

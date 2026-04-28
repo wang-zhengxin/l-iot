@@ -5,7 +5,9 @@ COPY gateway-common ./gateway-common
 COPY gateway-access ./gateway-access
 COPY gateway-device ./gateway-device
 COPY gateway-infra ./gateway-infra
+COPY gateway-rule ./gateway-rule
 COPY gateway-admin ./gateway-admin
+COPY gateway-analytics ./gateway-analytics
 RUN mvn -pl gateway-admin -am package -DskipTests
 
 FROM eclipse-temurin:21-jre

@@ -1,3 +1,4 @@
 .worktrees/
 .superpowers/
 .DS_Store
+probe-simulator/node_modules/

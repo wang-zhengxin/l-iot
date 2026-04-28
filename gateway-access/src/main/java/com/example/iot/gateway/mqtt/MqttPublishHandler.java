@@ -3,6 +3,7 @@ package com.example.iot.gateway.mqtt;
 import com.example.iot.common.event.GatewayEventPublisher;
 import com.example.iot.common.message.UnifiedMessage;
 import com.example.iot.common.session.DeviceSession;
+import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.handler.codec.mqtt.MqttPublishMessage;
@@ -12,6 +13,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
+@ChannelHandler.Sharable
 public final class MqttPublishHandler extends SimpleChannelInboundHandler<MqttPublishMessage> {
     private final MqttTopicTranslator topicTranslator;
     private final GatewayEventPublisher publisher;

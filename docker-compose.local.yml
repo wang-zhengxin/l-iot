@@ -2,12 +2,111 @@ services:
   redis:
     image: redis:7
     ports: ["6379:6379"]
+
   kafka:
     image: apache/kafka:3.8.0
-    ports: ["9092:9092"]
+    environment:
+      CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    ports: ["9093:9092"]
+
   mysql:
     image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: iot_gateway
-    ports: ["3306:3306"]
+    ports: ["3307:3306"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  gateway-access:
+    build:
+      context: .
+      dockerfile: gateway-access/Dockerfile
+    depends_on:
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+    ports: ["8080:8080", "1883:1883"]
+
+  gateway-admin:
+    build:
+      context: .
+      dockerfile: gateway-admin/Dockerfile
+    depends_on:
+      redis:
+        condition: service_started
+      kafka:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+    ports: ["8081:8081"]
+
+  admin-web:
+    build:
+      context: ./admin-web
+      dockerfile: Dockerfile
+    depends_on: [gateway-admin]
+    ports: ["8088:80"]
+
+  probe-temp-001:
+    build:
+      context: .
+      dockerfile: probe-simulator/Dockerfile
+    depends_on: [gateway-access]
+    environment:
+      PROTOCOL: mqtt
+      PRODUCT_KEY: PROBE-DEMO
+      DEVICE_ID: probe-001
+      DEVICE_SECRET: demo-secret-probe-001
+      PROBE_KIND: temp
+      REPORT_INTERVAL_MS: 5000
+      MQTT_HOST: gateway-access
+      MQTT_PORT: 1883
+
+  probe-power-001:
+    build:
+      context: .
+      dockerfile: probe-simulator/Dockerfile
+    depends_on: [gateway-access]
+    environment:
+      PROTOCOL: mqtt
+      PRODUCT_KEY: PROBE-DEMO
+      DEVICE_ID: probe-002
+      DEVICE_SECRET: demo-secret-probe-002
+      PROBE_KIND: power
+      REPORT_INTERVAL_MS: 7000
+      MQTT_HOST: gateway-access
+      MQTT_PORT: 1883
+
+  probe-latency-001:
+    build:
+      context: .
+      dockerfile: probe-simulator/Dockerfile
+    depends_on: [gateway-access]
+    environment:
+      PROTOCOL: mqtt
+      PRODUCT_KEY: PROBE-DEMO
+      DEVICE_ID: probe-003
+      DEVICE_SECRET: demo-secret-probe-003
+      PROBE_KIND: latency
+      REPORT_INTERVAL_MS: 6000
+      MQTT_HOST: gateway-access
+      MQTT_PORT: 1883

@@ -1,0 +1,207 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776695462744,
+  "projectRoot": "/Users/lewis/AI/L-IOT",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Java",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "pom.xml"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "maven",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "admin-web": {
+      "path": "admin-web",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "Dockerfile",
+        "README.local-demo.txt",
+        "index.html",
+        "nginx.conf",
+        "package-lock.json"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1776695462736,
+      "keyFiles": []
+    },
+    "gateway-access": {
+      "path": "gateway-access",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "Dockerfile",
+        "pom.xml"
+      ]
+    },
+    "gateway-admin": {
+      "path": "gateway-admin",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "Dockerfile",
+        "pom.xml"
+      ]
+    },
+    "gateway-analytics": {
+      "path": "gateway-analytics",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "pom.xml"
+      ]
+    },
+    "gateway-common": {
+      "path": "gateway-common",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "pom.xml"
+      ]
+    },
+    "gateway-device": {
+      "path": "gateway-device",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "pom.xml"
+      ]
+    },
+    "gateway-infra": {
+      "path": "gateway-infra",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "pom.xml"
+      ]
+    },
+    "gateway-rule": {
+      "path": "gateway-rule",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1776695462736,
+      "keyFiles": [
+        "pom.xml"
+      ]
+    },
+    "admin-web/dist": {
+      "path": "admin-web/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 1,
+      "lastAccessed": 1776695462737,
+      "keyFiles": [
+        "index.html"
+      ]
+    },
+    "admin-web/node_modules": {
+      "path": "admin-web/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 1,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "admin-web/src": {
+      "path": "admin-web/src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1776695462737,
+      "keyFiles": [
+        "App.vue",
+        "main.ts",
+        "router.ts"
+      ]
+    },
+    "gateway-access/src": {
+      "path": "gateway-access/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-admin/src": {
+      "path": "gateway-admin/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-analytics/src": {
+      "path": "gateway-analytics/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-common/src": {
+      "path": "gateway-common/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-device/src": {
+      "path": "gateway-device/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-infra/src": {
+      "path": "gateway-infra/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    },
+    "gateway-rule/src": {
+      "path": "gateway-rule/src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1776695462737,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}
